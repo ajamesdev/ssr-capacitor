@@ -57,5 +57,13 @@
 		"@clack/prompts": "^1.7.0",
 		"mri": "^1.2.0",
 		"picocolors": "^1.1.1"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ajamesdev/ssr-capacitor.git"
+	},
+	"homepage": "https://github.com/ajamesdev/ssr-capacitor#readme",
+	"bugs": {
+		"url": "https://github.com/ajamesdev/ssr-capacitor/issues"
 	}
 }

@@ -2,7 +2,7 @@
 
 TanStack Start on the web (server-side rendered), the same codebase on
 iOS/Android through [Capacitor](https://capacitorjs.com). Scaffolded with
-[create-ssr-capacitor](https://github.com/arranhocking/ssr-capacitor).
+[create-ssr-capacitor](https://github.com/ajamesdev/ssr-capacitor).
 
 ## Commands
 

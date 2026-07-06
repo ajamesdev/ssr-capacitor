@@ -233,5 +233,5 @@ export async function run(argv: Argv): Promise<void> {
 	steps.push(`${pm} run ${first}`);
 
 	p.note(steps.join('\n'), 'Next steps');
-	p.outro(`Docs: ${pc.underline('https://github.com/arranhocking/ssr-capacitor')}`);
+	p.outro(`Docs: ${pc.underline('https://github.com/ajamesdev/ssr-capacitor')}`);
 }

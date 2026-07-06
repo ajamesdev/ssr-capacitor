@@ -2,7 +2,7 @@
 
 > One codebase, two targets: an SSR website **and** a native mobile app.
 
-[![CI](https://github.com/arranhocking/ssr-capacitor/actions/workflows/ci.yml/badge.svg)](https://github.com/arranhocking/ssr-capacitor/actions/workflows/ci.yml)
+[![CI](https://github.com/ajamesdev/ssr-capacitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ajamesdev/ssr-capacitor/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/create-ssr-capacitor)](https://www.npmjs.com/package/create-ssr-capacitor)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
