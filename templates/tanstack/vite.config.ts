@@ -10,7 +10,11 @@ const forCapacitor = Boolean(process.env.CAPACITOR_BUILD);
 export default defineConfig({
   plugins: [
     tanstackStart({
-      spa: { enabled: forCapacitor }
+      spa: {
+        enabled: forCapacitor,
+        // Capacitor expects index.html at the webDir root, not _shell.html
+        prerender: { outputPath: '/index.html' }
+      }
     }),
     viteReact()
   ],
