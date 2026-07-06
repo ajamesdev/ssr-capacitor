@@ -60,6 +60,16 @@ function exitOnCancel<T>(value: T | symbol): T {
 	return value as T;
 }
 
+/**
+ * Prompts silently die when stdin isn't a TTY (CI, piped input) -- the process
+ * would exit 0 having done nothing. Fail loudly instead and name the flag.
+ */
+function ensureInteractive(flag: string): void {
+	if (!process.stdin.isTTY) {
+		bail(`stdin is not interactive — pass ${flag} (or --yes) to run without prompts.`);
+	}
+}
+
 function parseList(input: string): string[] {
 	return input
 		.split(',')
@@ -83,6 +93,7 @@ export async function run(argv: Argv): Promise<void> {
 	// --- project directory -------------------------------------------------
 	let dirArg = argv._[0];
 	if (!dirArg && !argv.yes) {
+		ensureInteractive('a directory argument');
 		dirArg = exitOnCancel(
 			await p.text({
 				message: 'Where should the project live?',
@@ -102,6 +113,7 @@ export async function run(argv: Argv): Promise<void> {
 		if (argv.yes) {
 			bail(`Directory ${pc.bold(dirArg)} is not empty.`);
 		}
+		ensureInteractive('an empty directory');
 		const proceed = exitOnCancel(
 			await p.confirm({
 				message: `Directory ${pc.bold(dirArg)} is not empty. Continue anyway?`,
@@ -124,6 +136,7 @@ export async function run(argv: Argv): Promise<void> {
 	} else if (argv.yes) {
 		framework = FRAMEWORKS[0];
 	} else {
+		ensureInteractive('--framework');
 		framework = exitOnCancel(
 			await p.select({
 				message: 'Which framework?',
@@ -152,6 +165,7 @@ export async function run(argv: Argv): Promise<void> {
 	} else if (argv.yes) {
 		pluginIds = [];
 	} else {
+		ensureInteractive('--plugins');
 		pluginIds = exitOnCancel(
 			await p.multiselect({
 				message: 'Capacitor plugins? (space to toggle, enter to confirm)',
@@ -178,6 +192,7 @@ export async function run(argv: Argv): Promise<void> {
 	} else if (argv.yes) {
 		platforms = ['android', 'ios'];
 	} else {
+		ensureInteractive('--platforms');
 		platforms = exitOnCancel(
 			await p.multiselect({
 				message: 'Native platforms?',

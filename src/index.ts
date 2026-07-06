@@ -8,7 +8,8 @@ const argv = mri(process.argv.slice(2), {
 		f: 'framework',
 		p: 'plugins',
 		h: 'help',
-		v: 'version'
+		v: 'version',
+		y: 'yes'
 	},
 	boolean: ['help', 'version', 'install', 'git', 'yes'],
 	string: ['framework', 'plugins', 'platforms', 'app-id'],
