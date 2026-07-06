@@ -5,9 +5,9 @@ const forCapacitor = Boolean(process.env.CAPACITOR_BUILD);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: forCapacitor ? 'export' : undefined,
-  // next/image optimisation needs a server, which the native shell doesn't have
-  images: forCapacitor ? { unoptimized: true } : {}
+	output: forCapacitor ? 'export' : undefined,
+	// next/image optimisation needs a server, which the native shell doesn't have
+	images: forCapacitor ? { unoptimized: true } : {}
 };
 
 export default nextConfig;

@@ -9,12 +9,10 @@ const forCapacitor = Boolean(process.env.CAPACITOR_BUILD);
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-  preprocess: vitePreprocess(),
-  kit: {
-    adapter: forCapacitor
-      ? adapterStatic({ fallback: 'index.html' })
-      : adapterAuto()
-  }
+	preprocess: vitePreprocess(),
+	kit: {
+		adapter: forCapacitor ? adapterStatic({ fallback: 'index.html' }) : adapterAuto()
+	}
 };
 
 export default config;

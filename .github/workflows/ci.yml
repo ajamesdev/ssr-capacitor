@@ -1,41 +1,41 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+    push:
+        branches: [main]
+    pull_request:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: [20, 22]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
+    test:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node: [20, 22]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node }}
+                  cache: npm
+            - run: npm ci
+            - run: npm run typecheck
+            - run: npm run build
+            - run: npm test
 
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      # scaffold one of each framework without installing deps
-      - run: node dist/index.js smoke-svelte -f sveltekit -p camera,haptics --no-install --no-git -y
-      - run: node dist/index.js smoke-next -f nextjs -p none --no-install --no-git -y
-      - run: node dist/index.js smoke-tanstack -f tanstack -p push --platforms ios --no-install --no-git -y
-      - run: test -f smoke-svelte/capacitor.config.ts
-      - run: test -f smoke-next/capacitor.config.ts
-      - run: test -f smoke-tanstack/capacitor.config.ts
+    smoke:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            # scaffold one of each framework without installing deps
+            - run: node dist/index.js smoke-svelte -f sveltekit -p camera,haptics --no-install --no-git -y
+            - run: node dist/index.js smoke-next -f nextjs -p none --no-install --no-git -y
+            - run: node dist/index.js smoke-tanstack -f tanstack -p push --platforms ios --no-install --no-git -y
+            - run: test -f smoke-svelte/capacitor.config.ts
+            - run: test -f smoke-next/capacitor.config.ts
+            - run: test -f smoke-tanstack/capacitor.config.ts

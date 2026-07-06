@@ -33,11 +33,11 @@ Pick a framework, pick your Capacitor plugins, done. You get a project where:
 
 ## Supported frameworks
 
-| Framework      | Web build            | Mobile build                                  |
-| -------------- | -------------------- | --------------------------------------------- |
-| SvelteKit      | SSR via adapter-auto | adapter-static + `index.html` SPA fallback    |
-| Next.js        | full SSR             | `output: "export"` static export              |
-| TanStack Start | SSR server           | SPA mode with an `index.html` shell           |
+| Framework      | Web build            | Mobile build                               |
+| -------------- | -------------------- | ------------------------------------------ |
+| SvelteKit      | SSR via adapter-auto | adapter-static + `index.html` SPA fallback |
+| Next.js        | full SSR             | `output: "export"` static export           |
+| TanStack Start | SSR server           | SPA mode with an `index.html` shell        |
 
 The switch is a single `CAPACITOR_BUILD` env var read by the framework config —
 no forked codebases, no separate mobile repo drifting out of date.
@@ -65,20 +65,20 @@ create-ssr-capacitor my-app \
   --no-install --yes
 ```
 
-| Flag                 | Meaning                                          |
-| -------------------- | ------------------------------------------------ |
-| `-f, --framework`    | `sveltekit` \| `nextjs` \| `tanstack`            |
-| `-p, --plugins`      | comma-separated plugin ids, or `none`            |
-| `--platforms`        | `android`, `ios`, or both (default)              |
-| `--app-id`           | reverse-DNS app id (derived from name if absent) |
-| `--no-install`       | skip dependency install                          |
-| `--no-git`           | skip `git init`                                  |
-| `-y, --yes`          | accept defaults for anything not passed          |
+| Flag              | Meaning                                          |
+| ----------------- | ------------------------------------------------ |
+| `-f, --framework` | `sveltekit` \| `nextjs` \| `tanstack`            |
+| `-p, --plugins`   | comma-separated plugin ids, or `none`            |
+| `--platforms`     | `android`, `ios`, or both (default)              |
+| `--app-id`        | reverse-DNS app id (derived from name if absent) |
+| `--no-install`    | skip dependency install                          |
+| `--no-git`        | skip `git init`                                  |
+| `-y, --yes`       | accept defaults for anything not passed          |
 
 ## What SSR means on a phone
 
 There's no Node server inside a webview. The native build is a client-rendered
-shell of the *same* routes and components — SSR still happens for your website,
+shell of the _same_ routes and components — SSR still happens for your website,
 and anything server-only (form actions, server functions, route handlers)
 should live behind an HTTP API that both targets call. The generated README
 spells out the per-framework constraints.

@@ -6,15 +6,15 @@ through [Capacitor](https://capacitorjs.com). Scaffolded with
 
 ## Commands
 
-| Command                | What it does                                        |
-| ---------------------- | --------------------------------------------------- |
-| `npm run dev`          | dev server at localhost:5173                        |
-| `npm run build`        | production **web** build (SSR, adapter-auto)        |
-| `npm run preview`      | preview the web build                               |
-| `npm run build:mobile` | static **mobile** bundle (adapter-static)           |
-| `npm run sync`         | mobile build + `cap sync` into the native projects  |
-| `npm run android`      | sync + open Android Studio                          |
-| `npm run ios`          | sync + open Xcode                                   |
+| Command                | What it does                                       |
+| ---------------------- | -------------------------------------------------- |
+| `npm run dev`          | dev server at localhost:5173                       |
+| `npm run build`        | production **web** build (SSR, adapter-auto)       |
+| `npm run preview`      | preview the web build                              |
+| `npm run build:mobile` | static **mobile** bundle (adapter-static)          |
+| `npm run sync`         | mobile build + `cap sync` into the native projects |
+| `npm run android`      | sync + open Android Studio                         |
+| `npm run ios`          | sync + open Xcode                                  |
 
 ## How the dual build works
 
