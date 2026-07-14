@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/ajamesdev/ssr-capacitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ajamesdev/ssr-capacitor/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/create-ssr-capacitor)](https://www.npmjs.com/package/create-ssr-capacitor)
+[![npm downloads](https://img.shields.io/npm/dm/create-ssr-capacitor)](https://www.npmjs.com/package/create-ssr-capacitor)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 Modern meta-frameworks are great at SSR. [Capacitor](https://capacitorjs.com)
@@ -87,7 +88,6 @@ spells out the per-framework constraints.
 
 - [x] SvelteKit, Next.js, TanStack Start templates
 - [x] Official Capacitor plugin catalog
-- [ ] Nuxt template
 - [ ] `--template minimal` variant without the demo page
 - [ ] Optional Ionic UI components
 - [ ] Add-to-existing-project mode (`ssr-capacitor init`)
